@@ -1,3 +1,6 @@
+USE DataWarehouse;
+GO
+
 --Data exploration
 SELECT TOP (1000) [cst_id]
       ,[cst_key]
@@ -109,8 +112,8 @@ maintenance NVARCHAR(50),
 dwh_create_date DATETIME2 DEFAULT GETDATE()
 
 );
+GO
 
-EXEC silver.load_silver;
 
 --Loading cleaned data into silver through stored procedure
 CREATE OR ALTER PROCEDURE silver.load_silver AS
@@ -307,7 +310,7 @@ BEGIN
     END TRY
     BEGIN CATCH
         PRINT '===========================';
-        PRINT 'ERROR OCCURED DURING LOADING BRONZE LAYER';
+        PRINT 'ERROR OCCURED DURING LOADING SILVER LAYER';
         PRINT 'Error Message' + ERROR_MESSAGE();
         PRINT 'Error Message' + CAST(ERROR_NUMBER() AS NVARCHAR(50));
         PRINT 'Error Message' + CAST(ERROR_STATE() AS NVARCHAR(50));
@@ -315,7 +318,10 @@ BEGIN
     END CATCH
 
 END
+GO
 
+EXEC silver.load_silver;
+GO
 ----------------- Check codes -----------------
 
 SELECT
