@@ -1,4 +1,7 @@
-CREATE VIEW gold.dim_customers AS
+USE DataWarehouse;
+GO
+
+CREATE OR ALTER VIEW gold.dim_customers AS
 SELECT
 ROW_NUMBER() OVER (ORDER BY cst_id) AS customer_key,
 ci.cst_id AS customer_id,
@@ -30,7 +33,12 @@ ON ci.cst_key = ca.cid
 LEFT JOIN silver.erp_loc_a101 la
 ON ci.cst_key = la.cid
 
-CREATE VIEW gold.dim_products AS
+-- Your existing gender validation query
+
+  
+CREATE OR ALTER VIEW gold.dim_products AS
+  -- Your existing product dimension code
+
 SELECT
 ROW_NUMBER() OVER (ORDER BY pn.prd_start_dt,pn.prd_key) AS product_key, 
 pn.prd_id AS product_id,
@@ -49,7 +57,9 @@ ON pn.cat_id = pc.id
 WHERE prd_end_dt IS NULL
 
 
-CREATE VIEW gold.fact_sales AS
+CREATE OR ALTER VIEW gold.fact_sales AS
+  
+-- Your existing sales fact code
 SELECT
 sd.sls_ord_num AS order_number,
 pr.product_key,
@@ -65,12 +75,13 @@ LEFT JOIN gold.dim_products pr
 ON sd.sls_prd_key = pr.product_number
 LEFT JOIN gold.dim_customers cu
 ON sd.sls_cust_id = cu.customer_id
-
+GO
+  
 -- Foreign Key Integrity (Dimensions)
 SELECT *
 FROM gold.fact_sales f
 LEFT JOIN gold.dim_customers c
-ON c.customer_key = f.customer_key
+    ON c.customer_key = f.customer_key
 LEFT JOIN gold.dim_products p
-ON p.product_key = f.product_key
-WHERE c.customer_key IS NULL
+    ON p.product_key = f.product_key
+WHERE c.customer_key IS NULL;
