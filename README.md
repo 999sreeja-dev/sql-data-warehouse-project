@@ -388,9 +388,39 @@ Core data warehouse and analytical SQL scripts developed.
 
 Further code validation, portability improvements and automated data quality testing are planned.
 
+## Data Source
+
+The datasets used in this project were obtained from the Data with Baraa SQL Data Warehouse project.
+
+The data represents CRM and ERP systems and is used for educational and portfolio development purposes.
+
+### CRM Data
+
+- Customer information
+- Product information
+- Sales transactions
+
+### ERP Data
+
+- Customer demographic information
+- Customer geographical information
+- Product category information
+
+The source files are retained in their original format to demonstrate the complete ETL process, from raw data ingestion to business-ready analytical datasets.
+
+All original dataset credits belong to their respective creators.
+
 ## Acknowledgements
 
-The original dataset and any external learning resources used in the development of this project will be credited here.
+This project was developed as part of my independent learning and professional portfolio in data analytics and data engineering.
+
+- **Original Project and Dataset:** Data with Baraa
+- **Source Repository:** https://github.com/DataWithBaraa/sql-data-warehouse-project
+- **Learning Resource:** Data with Baraa – SQL Data Warehouse and Analytics tutorials
+
+The original learning resources provided the foundation for implementing the Medallion Architecture, ETL processes, dimensional modelling and SQL-based business analytics.
+
+Through this project, I developed practical experience in SQL Server, data transformation, data quality validation, analytical querying, business reporting and technical documentation.
 
 ## Author
 
