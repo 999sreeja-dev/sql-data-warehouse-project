@@ -1,3 +1,6 @@
+USE DataWarehouse;
+GO
+
 ------------Change Over Time Analysis-------------
 -- Analyse sales performance over time
 -- Quick Date Functions
