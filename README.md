@@ -173,7 +173,7 @@ The exploratory analysis evaluates the structure, distribution and overall perfo
 - Total products
 - Total customers
 
-![Business KPI Summary](results/query_outputs/business_kpis.png)
+![Business KPI Summary](results/Overall_kpi.png)
 
 ### Magnitude Analysis
 
@@ -190,7 +190,7 @@ The exploratory analysis evaluates the structure, distribution and overall perfo
 - Top ten customers by revenue.
 - Customers with the lowest order frequency.
 
-![Top Performing Products](results/query_outputs/top_products.png)
+![Top Performing Products](results/top_products.png)
 
 ## Advanced Business Analytics
 
@@ -198,13 +198,13 @@ The exploratory analysis evaluates the structure, distribution and overall perfo
 
 Evaluates monthly sales, purchasing customers and quantity sold to understand changes in business performance over time.
 
-![Monthly Sales](results/query_outputs/monthly_sales.png)
+![Monthly Sales](results/monthly_sales.png)
 
 ### 2. Cumulative Sales Analysis
 
 Uses SQL window functions to calculate running sales totals and expanding average prices across annual reporting periods.
 
-![Cumulative Sales](results/query_outputs/cumulative_sales.png)
+![Cumulative Sales](results/Cummulative_Analysis.png)
 
 ### 3. Product Performance Analysis
 
@@ -214,7 +214,7 @@ Compares annual product sales against historical average sales and the previous 
 
 Calculates the percentage contribution of each product category to overall sales, supporting revenue concentration analysis.
 
-![Category Contribution](results/query_outputs/category_contribution.png)
+![Category Contribution](results/category_contribution.png)
 
 ### 5. Customer Segmentation
 
@@ -222,13 +222,13 @@ Classifies customers into VIP, Regular and New segments based on purchasing life
 
 The segmentation framework supports targeted marketing, customer retention and repeat purchase strategies.
 
-![Customer Segmentation](results/query_outputs/customer_segmentation.png)
+![Customer Segmentation](results/customer_segmentation.png)
 
 ### 6. Product Cost Segmentation
 
 Groups products into cost-based segments to evaluate product portfolio composition and cost distribution.
 
-![Product Segmentation](results/query_outputs/product_segmentation.png)
+![Product Segmentation](results/product_Segmentation.png)
 
 ## Business Reporting Views
 
@@ -246,7 +246,7 @@ Consolidates customer-level purchasing behaviour and performance metrics, includ
 - Average monthly spending
 - Customer segmentation
 
-![Customer Report](results/query_outputs/customer_report.png)
+![Customer Report](results/customer_report.png)
 
 ### Product Performance Report
 
@@ -263,7 +263,7 @@ Consolidates product-level sales performance metrics, including:
 - Average monthly revenue
 - Product performance segmentation
 
-![Product Report](results/query_outputs/product_report.png)
+![Product Report](results/product_report.png)
 
 ## Business Value
 
@@ -323,8 +323,17 @@ sql-data-warehouse-and-analytics/
 |   |-- data_dictionary.md
 |
 |-- results/
-|   |-- business_insights.md
 |   |-- query_outputs/
+|   |-- business_insights.md
+|   |-- Overall_kpi.png
+|   |-- Cummulative_Analysis.png
+|   |-- category_contribution.png
+|   |-- customer_report.png
+|   |-- customer_segmentation.png
+|   |-- monthly_sales.png
+|   |-- product_Segmentation.png
+|   |-- product_report.png
+|   |-- top_products.png
 |
 |-- README.md
 ```
